@@ -13,7 +13,7 @@ import (
 
 func getMasterPassword() string {
 	// Check if the vault file exists yet and ask to create new master passwrod if not.
-	if _, err := os.Stat(vaultFile); os.IsNotExist(err) {
+	if _, err := os.Stat(getPath("vault.enc")); os.IsNotExist(err) {
 		fmt.Println("🛡️  No existing vault found. Let's set up your Master Password.")
 		fmt.Println("   (Remember this! If you lose it, your data is gone forever.)")
 

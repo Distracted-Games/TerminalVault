@@ -15,7 +15,7 @@ import (
 
 // Retrieve a token, saves the token, then returns the generated client.
 func getClient(config *oauth2.Config) *oauth2.Token {
-	tokFile := "token.json"
+	tokFile := getPath("token.json")
 	tok, err := tokenFromFile(tokFile)
 	if err != nil {
 		tok = getTokenFromWeb(config)
@@ -69,7 +69,7 @@ func saveToken(path string, token *oauth2.Token) {
 // getDriveService initializes the Google Drive API client
 func getDriveService() (*drive.Service, error) {
 	ctx := context.Background()
-	b, err := os.ReadFile("credentials.json")
+	b, err := os.ReadFile(getPath("credentials.json"))
 	if err != nil {
 		return nil, fmt.Errorf("unable to read client secret file: %v", err)
 	}
@@ -107,7 +107,7 @@ func PushVault() {
 		return
 	}
 
-	file, err := os.Open(vaultFile)
+	file, err := os.Open(getPath("vault.enc"))
 	if err != nil {
 		fmt.Println("Error opening local vault:", err)
 		return
@@ -124,7 +124,7 @@ func PushVault() {
 
 	if fileID == "" {
 		// Create new file
-		f := &drive.File{Name: vaultFile}
+		f := &drive.File{Name: "vault.enc"}
 		_, err = srv.Files.Create(f).Media(file).Do()
 		if err != nil {
 			fmt.Println("Failed to create file on Drive:", err)
@@ -164,7 +164,7 @@ func PullVault() {
 	}
 	defer res.Body.Close()
 
-	outFile, err := os.OpenFile(vaultFile, os.O_RDWR|os.O_CREATE|os.O_TRUNC, 0600)
+	outFile, err := os.OpenFile(getPath("vault.enc"), os.O_RDWR|os.O_CREATE|os.O_TRUNC, 0600)
 	if err != nil {
 		fmt.Println("Error creating local vault file:", err)
 		return

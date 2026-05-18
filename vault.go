@@ -5,11 +5,9 @@ import (
 	"os"
 )
 
-const vaultFile = "vault.enc"
-
 // Reads the file from the disk, decrypts it, and parses the JSON.
 func LoadVault(masterPassword string) (*Vault, error) {
-	data, err := os.ReadFile(vaultFile)
+	data, err := os.ReadFile(getPath("vault.enc"))
 	if err != nil {
 		if os.IsNotExist(err) {
 			// If the file doesn't exist yet, return a brand new vault.
@@ -44,5 +42,5 @@ func SaveVault(v *Vault, masterPassword string) error {
 	}
 
 	// 0600 permissions encure only the current user can read/write this file.
-	return os.WriteFile(vaultFile, ciphertext, 0600)
+	return os.WriteFile(getPath("vault.enc"), ciphertext, 0600)
 }
