@@ -199,7 +199,7 @@ func handleGet(site string) {
 		return
 	}
 
-	fmt.Println("Username: %s\n", entry.Username)
+	fmt.Printf("Username: %s\n", entry.Username)
 	CopyAndClear(entry.CurrentPassword)
 }
 
